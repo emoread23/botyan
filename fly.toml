@@ -1,0 +1,16 @@
+# fly.toml — Telegram bot worker (no HTTP service, long polling)
+
+app = "botyan-bot"
+primary_region = "ams"
+
+[build]
+
+[env]
+  GEMINI_MODEL = "gemini-2.5-flash"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 512
+
+# No [http_service] — bot uses Telegram long polling, exposes nothing.
