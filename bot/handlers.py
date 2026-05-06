@@ -125,16 +125,17 @@ async def _run_generation(
                 work_dir=work_dir,
             )
             await bot.send_chat_action(chat_id=chat_id, action=ChatAction.UPLOAD_DOCUMENT)
-            await bot.send_document(
-                chat_id=chat_id,
-                document=open(kursach_zip, "rb"),
-                filename=kursach_zip.name,
-                caption=(
-                    f"📚 Курсовая по теме «{kursach_topic}»\n"
-                    f"Внутри: диаграммы, БД, документация, презентация, "
-                    f"консольное приложение."
-                ),
-            )
+            with open(kursach_zip, "rb") as f:
+                await bot.send_document(
+                    chat_id=chat_id,
+                    document=f,
+                    filename=kursach_zip.name,
+                    caption=(
+                        f"📚 Курсовая по теме «{kursach_topic}»\n"
+                        f"Внутри: диаграммы, БД, документация, презентация, "
+                        f"консольное приложение."
+                    ),
+                )
 
             await bot.send_message(
                 chat_id=chat_id,
@@ -147,15 +148,16 @@ async def _run_generation(
                 work_dir=work_dir,
             )
             await bot.send_chat_action(chat_id=chat_id, action=ChatAction.UPLOAD_DOCUMENT)
-            await bot.send_document(
-                chat_id=chat_id,
-                document=open(praktika_zip, "rb"),
-                filename=praktika_zip.name,
-                caption=(
-                    f"🛠 Практика по теме «{praktika_topic}»\n"
-                    f"Внутри: УП ПМ.01 и УП ПМ.02 + приложения."
-                ),
-            )
+            with open(praktika_zip, "rb") as f:
+                await bot.send_document(
+                    chat_id=chat_id,
+                    document=f,
+                    filename=praktika_zip.name,
+                    caption=(
+                        f"🛠 Практика по теме «{praktika_topic}»\n"
+                        f"Внутри: УП ПМ.01 и УП ПМ.02 + приложения."
+                    ),
+                )
 
             await bot.send_message(
                 chat_id=chat_id,

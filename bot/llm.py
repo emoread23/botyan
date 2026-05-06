@@ -63,17 +63,18 @@ def _try_salvage_json(text: str) -> Any:
             candidate = candidate[: idx + 1]
             break
 
-    open_braces = candidate.count("{")
-    close_braces = candidate.count("}")
-    open_brackets = candidate.count("[")
-    close_brackets = candidate.count("]")
-
-    # If unmatched quote, drop everything after last balanced close
+    # If unmatched quote, drop everything after last balanced close first.
+    # Quote trimming may remove brackets/braces, so recount AFTER trimming.
     quote_count = candidate.count('"') - candidate.count('\\"')
     if quote_count % 2 == 1:
         last_quote = candidate.rfind('"')
         if last_quote > 0:
             candidate = candidate[:last_quote]
+
+    open_braces = candidate.count("{")
+    close_braces = candidate.count("}")
+    open_brackets = candidate.count("[")
+    close_brackets = candidate.count("]")
 
     candidate = candidate.rstrip(",\n\t ")
     candidate = candidate + "]" * (open_brackets - close_brackets)
